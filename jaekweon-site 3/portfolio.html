@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Jae Kweon</title>
+<meta name="description" content="Portfolio of Jae Kweon's paintings and textile works, organized by year, 2019 to present.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="wordmark">Jae Kweon<span>Seoul · London</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <section class="section-tight page-head">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1>The work, by year.</h1>
+      <p class="page-lede">A catalog of the work, year by year — each one a record of what was being translated at the time. Choose a year below to see it.</p>
+    </div>
+  </section>
+
+  <!-- CATEGORY TOGGLE -->
+  <section class="section-tight category-toggle-wrap">
+    <div class="wrap">
+      <div class="category-toggle" role="tablist" aria-label="Select a category">
+        <button class="category-btn is-active" type="button" data-category="paintings" role="tab" aria-selected="true">Paintings &amp; textile works</button>
+        <button class="category-btn" type="button" data-category="digital" role="tab" aria-selected="false">Digital works</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINTINGS CATEGORY -->
+  <div id="category-paintings">
+
+  <!-- CONSTELLATION YEAR NAV -->
+  <section class="year-chart">
+    <div class="wrap">
+      <svg class="year-chart-lines" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="30" y1="30" x2="970" y2="30" stroke="#3A3B40" stroke-width="1"></line>
+      </svg>
+      <div class="year-chart-nodes" id="year-nodes" role="tablist" aria-label="Select a year"></div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section works-section">
+    <div class="wrap">
+      <div id="year-panels"></div>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- DIGITAL WORKS CATEGORY -->
+  <div id="category-digital" style="display: none;">
+    <section class="section works-section">
+      <div class="wrap">
+        <div class="year-panel-head">
+          <h2>Digital works</h2>
+          <span class="eyebrow" id="digital-count"></span>
+        </div>
+        <div class="work-grid" id="digital-grid"></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close image">✕</button>
+  <figure>
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-col">
+      <h3>Jae Kweon</h3>
+      <p>Seoul-born, London-based painter working in oil and hand embroidery — replicating the imagery of the universe, one chaotic, organized surface at a time.</p>
+    </div>
+    <div class="footer-col">
+      <p class="eyebrow">Index</p>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="cv.html">CV / Exhibitions</a>
+    </div>
+    <div class="footer-col">
+      <p class="eyebrow">Contact</p>
+      <a href="mailto:kweonjaehyuk0814@gmail.com">kweonjaehyuk0814@gmail.com</a>
+      <a href="https://instagram.com/jaehkwn" target="_blank" rel="noopener">Instagram — @jaehkwn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Jae Kweon</span>
+    <span>Site built with care</span>
+  </div>
+</footer>
+
+<script src="js/works-data.js"></script>
+<script src="js/digital-works-data.js"></script>
+<script src="js/portfolio.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="js/main.js"></script>
+</body>
+</html>

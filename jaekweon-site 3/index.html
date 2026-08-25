@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jae Kweon — Paintings &amp; Textile Works</title>
+<meta name="description" content="Jae Kweon is a Seoul-born, London-based painter working in oil and hand embroidery, replicating the imagery of the universe through chaotic yet organized compositions.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-home">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="wordmark">Jae Kweon<span>Seoul · London</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/hero/hero-01.jpg" alt="Detail of a painting resembling crumpled foil, split between cool teal and warm orange tones" width="1080" height="800">
+    </div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Painter — Seoul / London</p>
+      <h1 class="hero-name">Jae Kweon</h1>
+      <p class="hero-sub">Replicating the imagery of the universe — working between oil paint and hand embroidery to hold its chaos and its order in the same surface.</p>
+      <a href="portfolio.html" class="btn">View the work</a>
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="section statement" data-reveal>
+    <div class="wrap statement-grid">
+      <p class="eyebrow">Artist statement</p>
+      <p class="statement-text">Making paintings has a lot in common with astronomy. Astronauts train for years to meet the demands, big and small, of becoming part of a crew. Scientists explore outer space with the tools they have and the imagination to use them, and arrive, eventually, at new theories and objects no one has seen before. I think of myself the same way — an astronaut, or a scientist, working in the field of art. Each painting is an attempt to reach something unknown and bring it back translated through my own hands: layered and diffused like light through gas, or built up slowly, thread by thread, the way matter actually gathers over time. What interests me is the same thing that interests any of them — a form chaotic enough to be alive, and organized enough to hold together.</p>
+      <a href="about.html" class="text-link">Read more about the practice →</a>
+    </div>
+  </section>
+
+  <hr class="hairline">
+
+  <!-- SELECTED WORKS -->
+  <section class="section selected">
+    <div class="wrap">
+      <div class="selected-head" data-reveal>
+        <p class="eyebrow">Selected works</p>
+        <h2 id="selected-heading">Selected works</h2>
+      </div>
+    </div>
+    <div class="wrap selected-grid" id="home-grid" data-reveal></div>
+    <div class="wrap selected-foot">
+      <a href="portfolio.html?category=digital" class="btn btn-ghost">See the full portfolio</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-col">
+      <h3>Jae Kweon</h3>
+      <p>Seoul-born, London-based painter working in oil and hand embroidery — replicating the imagery of the universe, one chaotic, organized surface at a time.</p>
+    </div>
+    <div class="footer-col">
+      <p class="eyebrow">Index</p>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="cv.html">CV / Exhibitions</a>
+    </div>
+    <div class="footer-col">
+      <p class="eyebrow">Contact</p>
+      <a href="mailto:kweonjaehyuk0814@gmail.com">kweonjaehyuk0814@gmail.com</a>
+      <a href="https://instagram.com/jaehkwn" target="_blank" rel="noopener">Instagram — @jaehkwn</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Jae Kweon</span>
+    <span>Site built with care</span>
+  </div>
+</footer>
+
+<script src="js/digital-works-data.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Populate the homepage strip from Digital works
+  const headingEl = document.getElementById('selected-heading');
+  if (headingEl){
+    headingEl.textContent = 'Digital works';
+  }
+  const grid = document.getElementById('home-grid');
+  if (grid && typeof DIGITAL_WORKS !== 'undefined'){
+    DIGITAL_WORKS.slice(0, 6).forEach((p) => {
+      const a = document.createElement('a');
+      a.href = 'portfolio.html?category=digital';
+      a.className = 'selected-item';
+      a.innerHTML = `<img src="${digitalPath(p.file)}" alt="${p.title}, ${p.medium}" loading="lazy">
+        <span class="selected-cap">${p.title}</span>`;
+      grid.appendChild(a);
+    });
+  }
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
